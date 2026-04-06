@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Encoder / Decoder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">Utility</p>
+      <h1>HTML Encoder / Decoder</h1>
+      <p class="hero-copy">
+        Encode HTML thanh file co the paste vao index.html de chay duoc, hoac decode nguoc lai de lay HTML goc.
+      </p>
+    </header>
+
+    <main class="workspace">
+      <div class="tab-bar" role="tablist" aria-label="HTML tools">
+        <button class="tab-button is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-encode" id="tab-encode" data-tab="encode">
+          HTML Encoder
+        </button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-decode" id="tab-decode" data-tab="decode">
+          HTML Decoder
+        </button>
+      </div>
+
+      <section class="tab-panel is-active" id="panel-encode" role="tabpanel" aria-labelledby="tab-encode" data-panel="encode">
+        <div class="panel-header">
+          <div>
+            <h2>Ma hoa HTML</h2>
+            <p>Nhap HTML goc de tao ra file index.html da encode nhung van chay duoc tren trinh duyet.</p>
+          </div>
+          <span class="panel-tag">Runnable encoded file</span>
+        </div>
+
+        <div class="editor-grid">
+          <label class="editor-card">
+            <span class="editor-title">HTML goc</span>
+            <textarea id="encode-input" placeholder="<div class=&quot;card&quot;>Xin chao</div>"></textarea>
+          </label>
+
+          <label class="editor-card">
+            <span class="editor-title">index.html da encode va chay duoc</span>
+            <textarea id="encode-output" readonly placeholder="<!DOCTYPE html>...script tu giai ma..."></textarea>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="action-button primary" type="button" id="encode-run">Encode thanh index.html</button>
+          <button class="action-button" type="button" id="encode-open">Mo ban da encode</button>
+          <button class="action-button" type="button" id="encode-copy">Copy ket qua</button>
+          <button class="action-button ghost" type="button" id="encode-clear">Xoa</button>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-decode" role="tabpanel" aria-labelledby="tab-decode" data-panel="decode" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Giai ma HTML</h2>
+            <p>Nhap file da encode hoac chuoi entity de khoi phuc HTML va render thanh web xem truoc.</p>
+          </div>
+          <span class="panel-tag">Decode file or entity</span>
+        </div>
+
+        <div class="editor-grid">
+          <label class="editor-card">
+            <span class="editor-title">Noi dung da encode</span>
+            <textarea id="decode-input" placeholder="Dan file index.html da encode hoac chuoi entity vao day"></textarea>
+          </label>
+
+          <label class="editor-card">
+            <span class="editor-title">HTML sau khi decode</span>
+            <textarea id="decode-output" readonly placeholder="<div class=&quot;card&quot;>Xin chao</div>"></textarea>
+          </label>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-head">
+            <div>
+              <h3>Live Web Preview</h3>
+              <p>Khung nay render HTML sau khi decode, khong chi hien text.</p>
+            </div>
+          </div>
+          <iframe
+            id="decode-preview"
+            class="preview-frame"
+            title="Decoded web preview"
+            sandbox="allow-scripts allow-forms allow-modals allow-popups"
+          ></iframe>
+        </div>
+
+        <div class="actions">
+          <button class="action-button primary" type="button" id="decode-run">Decode va chay web</button>
+          <button class="action-button" type="button" id="decode-open">Mo web o tab moi</button>
+          <button class="action-button" type="button" id="decode-copy">Copy ket qua</button>
+          <button class="action-button ghost" type="button" id="decode-clear">Xoa</button>
+        </div>
+      </section>
+
+      <p class="status-message" id="status-message" aria-live="polite"></p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
